@@ -1,0 +1,27 @@
+ClassWeave Client
+Copyright 2026 ClassWeave Contributors
+
+This product includes software developed by the ClassWeave project as
+coursework for the《移动互联网前沿技术》(Frontier Technologies of Mobile
+Internet) course, MEM26Spring.
+
+Licensed under the Apache License, Version 2.0 (the "License").
+You may obtain a copy of the License at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Third-party dependencies are declared in `pubspec.yaml` and managed by
+the Dart / Flutter package manager. Their respective licenses apply,
+including but not limited to:
+
+  * Flutter / Dart SDK                                  — BSD-3-Clause
+  * flutter_riverpod / riverpod_annotation              — Apache-2.0
+  * freezed_annotation / json_annotation                — Apache-2.0 / BSD
+  * pdfrx                                               — MIT
+  * connectivity_plus / shared_preferences /
+    path_provider / wakelock_plus / http / uuid /
+    collection                                          — BSD-3-Clause / MIT
+
+Native plug-in code under `android/app/src/main/kotlin/.../BluetoothRfcommPlugin.kt`
+and the iOS bridging code under `ios/Runner/` are also licensed under
+Apache-2.0 as part of this project.

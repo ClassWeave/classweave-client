@@ -1,0 +1,7 @@
+## 复制此文件为 local.properties 并填入本机路径：
+##   cp local.properties.example local.properties
+sdk.dir=/path/to/your/Android/sdk
+flutter.sdk=/path/to/your/flutter
+flutter.buildMode=release
+flutter.versionName=1.0.0
+flutter.versionCode=1
