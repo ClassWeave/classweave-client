@@ -23,7 +23,9 @@
 
 - 通过 **MPC / Nearby / RFCOMM** 自动发现并连接教师端（Host）或中继桥接（Bridge）；
 - 接收并渲染 **PPT 课件**（PDF 化展示，本地缓存与 OSS 拉取）；
-- 提供 **白板涂鸦 / 弹幕 / 房间状态** 等课堂互动能力；
+- 接收并渲染 **教师端全屏白板**（Host 的 `wb.delta` / `wb.full` 实时回放：画笔 / 文本 / 便签 / 形状 / 橡皮），手机端以竖屏适配显示，平板端可与 Host 同比例呈现；
+- 收集**本地手写笔迹**并按 `wb.delta` 增量上行汇聚到 Host，由 Host 统一持久化与广播给其他客户端；
+- 提供 **弹幕 / 房间状态** 等课堂互动能力；
 - 维护一份与 Host 对齐的 **会话状态（Riverpod + Freezed）**。
 
 ## 下载体验
@@ -41,7 +43,8 @@
 - **完整的 Envelope 协议栈**：`envelope.dart` / `envelope_codec.dart` / `message_factory.dart`，与 Host、Bridge 字段对齐。
 - **会话健壮性**：心跳、去重缓存、断线重连、状态 full / delta 自动应用。
 - **手机 / 平板双形态**：`phone_shell.dart` 与 `tablet_shell.dart` 提供差异化布局。
-- **白板与弹幕**：本地 stroke 收集 → 增量上送 → 远端回放。
+- **白板**：双向同步——接收 Host 全屏白板（画笔 / 文本 / 便签 / 形状 / 橡皮）的 `wb.full` 与 `wb.delta` 实时回放；本地手写笔迹按 `wb.delta` 增量上送到 Host 汇聚。
+- **弹幕**：消息列表 + 浮层叠加，与会话生命周期对齐。
 - **PDF 课件缓存**：`pdf_cache_service.dart` 命中本地缓存优先，失败则按 OSS URL 拉取。
 
 ## 系统要求
